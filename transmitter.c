@@ -135,8 +135,8 @@ void print_usage(const char *prog_name)
     printf("    Mode  6: FSK_LDPC -   30 bytes\n");
     printf("    Mode  7: DATAC15  -   30 bytes\n");
     printf("    Mode  8: DATAC16  -   14 bytes\n");
-    printf("    Mode  9: DATAC17  - 1180 bytes\n");
-    printf("    Mode 10: QAM16C2  - 1213 bytes\n");
+    printf("    Mode  9: DATAC17  - 1184 bytes\n");
+    printf("    Mode 10: QAM16C2  - 1183 bytes\n");
 }
 
 int main(int argc, char *argv[]) {

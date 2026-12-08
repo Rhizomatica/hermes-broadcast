@@ -145,11 +145,11 @@ int main(void)
 {
     int bad = 0;
     printf("nanorq round-trip through the HERMES reduced OTI/tag path\n");
-    /* frame sizes are real Mercury modes: DATAC3=126, DATAC1=510, DATAC17=1180 */
+    /* frame sizes are real Mercury modes: DATAC3=126, DATAC1=510, DATAC17=1184 */
     bad |= run_case(20000,  126, 0,  1);
     bad |= run_case(20000,  126, 7,  2);
     bad |= run_case(64000,  510, 5,  3);
-    bad |= run_case(64000, 1180, 4,  4);
+    bad |= run_case(64000, 1184, 4,  4);
     bad |= run_case(3000,   510, 3,  5);
     printf(bad ? "FAILED\n" : "all round-trips passed\n");
     return bad ? 1 : 0;
