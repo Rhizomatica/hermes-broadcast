@@ -144,7 +144,7 @@ $ ./broadcast_daemon --mode 1 --tx-dir ./tx --rx-dir ./rx --ip 127.0.0.1 --port 
 Options:
 
 ```
-  -m, --mode MODE      mercury mode (0..11, default 1)
+  -m, --mode MODE      mercury mode (0..10, default 1)
   -t, --tx-dir DIR     directory watched for files to transmit
   -r, --rx-dir DIR     directory where received files are written
   -i, --ip IP          mercury IP (default 127.0.0.1)
@@ -161,7 +161,7 @@ To set a finite number of transmitted frames, include `-N_frames` in the filenam
 
 ## Modulation Modes
 
-Valid modulation modes range from 0 to 11. These are the indices Mercury's
+Valid modulation modes range from 0 to 10. These are the indices Mercury's
 own `mercury -l` reports, in its order:
 
 | Mode | Codec    | Payload Bytes |
@@ -175,9 +175,8 @@ own `mercury -l` reports, in its order:
 | 6    | FSK_LDPC | 30            |
 | 7    | DATAC15  | 30            |
 | 8    | DATAC16  | 14            |
-| 9    | DATAC17  | 1180          |
-| 10   | QAM16C2  | 1213          |
-| 11   | MFSK     | 98            |
+| 9    | DATAC17  | 1184          |
+| 10   | QAM16C2  | 1183          |
 
 Modes 9 and 10 carry more than twice DATAC1's payload and are the ones to
 reach for on a good channel; the low-payload modes (2, 4, 5, 8) are the robust
@@ -189,8 +188,10 @@ and the configuration packet is 9 bytes, so DATAC14's 3-byte frame leaves
 nothing over. Both binaries reject it.
 
 Modes 9 and 10 exceed the old 756-byte KISS payload cap, so they need a Mercury
-build whose `MAX_PAYLOAD` covers the largest broadcast frame (1213). An older
-Mercury rejects them with "Invalid broadcast frame size".
+build whose `MAX_PAYLOAD` covers the largest broadcast frame (1184). An older
+Mercury rejects them with "Invalid broadcast frame size". Their sizes changed in
+Mercury 1.9.25 (from 1180 and 1213), when DATAC17 and QAM16C2 moved to new
+codes, so modes 9 and 10 need Mercury 1.9.25 or later at both ends.
 
 # Architecture
 

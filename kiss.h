@@ -53,7 +53,7 @@ extern "C" {
 #define CMD_RQ_CONFIG 0x03
 #define CMD_RQ_PAYLOAD 0x04
 
-#define MAX_PAYLOAD 1213 // largest Mercury broadcast frame (QAM16C2, mode 10)
+#define MAX_PAYLOAD 1184 // largest Mercury broadcast frame (DATAC17, mode 9)
 
 // KISS state structure for reentrant/thread-safe operation
 typedef struct {

@@ -48,9 +48,9 @@ static inline void hermes_write_frame_header(uint8_t *frame, uint8_t packet_type
 
 
 /****** mercury modes ******/
-#define HERMES_MODE_MAX 11 // 0 to 11, size 12
+#define HERMES_MODE_MAX 10 // 0 to 10, size 11
 
-// mercury payload_bytes_per_modem_frame for modes 0 to 11.
+// mercury payload_bytes_per_modem_frame for modes 0 to 10.
 // These are the indices Mercury's own "-l" reports, in its order; keep this
 // table in step with it (mercury -l prints "Mode index" and
 // "payload_bytes_per_modem_frame" for each).
@@ -63,11 +63,11 @@ static inline void hermes_write_frame_header(uint8_t *frame, uint8_t packet_type
 // Mode  6: FSK_LDPC -   30 bytes
 // Mode  7: DATAC15  -   30 bytes
 // Mode  8: DATAC16  -   14 bytes
-// Mode  9: DATAC17  - 1180 bytes
-// Mode 10: QAM16C2  - 1213 bytes
-// Mode 11: MFSK     -   98 bytes
+// Mode  9: DATAC17  - 1184 bytes
+// Mode 10: QAM16C2  - 1183 bytes
 //
-// Mode 11 is Mercury's own MFSK fringe modem, not a FreeDV mode.  It was
-// appended and never inserted: these indices are wire format, so a receiver
-// built before it existed still reads modes 0-10 correctly.
-uint32_t hermes_frame_size[12] = { 510, 126, 14, 54, 14, 3, 30, 30, 14, 1180, 1213, 98 };
+// The same table is Mercury's datalink_broadcast/bcast_modes.h
+// (bcast_frame_size); the two must move together.  DATAC17 and QAM16C2 took
+// these sizes when Mercury moved them to DVB-S2 short LDPC codes (1.9.25).
+// The indices are wire format: a new mode is appended, never inserted.
+uint32_t hermes_frame_size[11] = { 510, 126, 14, 54, 14, 3, 30, 30, 14, 1184, 1183 };

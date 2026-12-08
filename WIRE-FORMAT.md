@@ -256,13 +256,15 @@ already knew:
 | 0 | DATAC1 | 510 B | 6 | FSK_LDPC | 30 B |
 | 1 | DATAC3 | 126 B | 7 | DATAC15 | 30 B |
 | 2 | DATAC0 | 14 B | 8 | DATAC16 | 14 B |
-| 3 | DATAC4 | 54 B | 9 | DATAC17 | 1180 B |
-| 4 | DATAC13 | 14 B | 10 | QAM16C2 | 1213 B |
-| 5 | DATAC14 | 3 B | 11 | MFSK | 98 B |
+| 3 | DATAC4 | 54 B | 9 | DATAC17 | 1184 B |
+| 4 | DATAC13 | 14 B | 10 | QAM16C2 | 1183 B |
+| 5 | DATAC14 | 3 B | | | |
 
-Index 11 is Mercury's own MFSK fringe modem rather than a FreeDV mode. The
-table lives here in `mercury_modes.h` and in Mercury's
-`datalink_broadcast/bcast_modes.h`; both must move together.
+The table lives here in `mercury_modes.h` and in Mercury's
+`datalink_broadcast/bcast_modes.h`; both must move together. Modes 9 and 10
+were 1180 and 1213 B before Mercury 1.9.25 moved them to new codes; a frame of
+the old size is ignored by a 1.9.25 receiver, so both ends need 1.9.25 or later
+for these two modes.
 
 ## 10. Interoperability
 
